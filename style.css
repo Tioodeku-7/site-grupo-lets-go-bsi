@@ -1,0 +1,741 @@
+/* ========== Design System (Let's Go BSI) ========== */
+:root {
+  --bg: #0B1220;
+  --bg-soft: #0F172A;
+  --card: #111827;
+  --text: #E5E7EB;
+  --muted: #9CA3AF;
+  --brand: #8B5CF6;
+  --brand-2: #7C3AED;
+  --radius: 16px;
+  --shadow: 0 6px 30px rgba(0, 0, 0, .25);
+}
+
+:root.light {
+  --bg: #F9FAFB;
+  --bg-soft: #FFFFFF;
+  --card: #FFFFFF;
+  --text: #111827;
+  --muted: #4B5563;
+  --brand: #7C3AED;
+  --brand-2: #6D28D9;
+}
+
+/* ========== Reset & Tipografia ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* ========== Layout Geral & Utilitários ========== */
+.container {
+  width: min(1120px, 92vw);
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(2.5rem, 4vw, 4rem) 0;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  background: #000;
+  color: #fff;
+  padding: .5rem .75rem;
+  border-radius: 10px;
+  z-index: 101; /* Garante que fique acima de tudo */
+}
+
+/* ========== Componentes ========== */
+
+/* Header & Navegação */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: saturate(120%) blur(6px);
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 700;
+}
+
+.brand__logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: var(--shadow);
+}
+
+.brand__name {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav a {
+  opacity: .9;
+  padding: .5rem .75rem;
+  border-radius: 12px;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+/* Hero Section (melhorada para index.html) */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(1200px 600px at 70% -30%, color-mix(in srgb, var(--brand) 26%, transparent), transparent), var(--bg);
+  overflow: hidden; /* Evita overflow em dispositivos móveis */
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  opacity: .35;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  background-image: url('site.jpeg'); /* Adicionada imagem de fundo para tornar mais atraente */
+}
+
+.hero__bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 60%);
+  opacity: 0.7;
+}
+
+.hero__content {
+  padding: clamp(2.5rem, 8vw, 8rem) 0;
+  display: grid;
+  gap: 1.2rem;
+  text-align: center; /* Centraliza o conteúdo para melhor aparência */
+}
+
+.hero__title {
+  font-family: "Playfair Display", serif;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.hero__title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__subtitle {
+  max-width: 60ch;
+  opacity: .9;
+  font-size: 1.1rem;
+  margin: 0 auto; /* Centraliza */
+}
+
+.hero__actions {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: .25rem;
+  justify-content: center; /* Centraliza botões */
+}
+
+/* Botões (melhoradas para index.html) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: .7rem 1rem;
+  border: 1px solid transparent;
+  transition: all .2s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: #fff;
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--text) 30%, transparent);
+  color: var(--text);
+}
+
+.btn--secondary:hover {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  border-color: var(--brand);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  opacity: .9;
+}
+
+.btn--ghost:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+/* Grid de 2 colunas (usado em "Sobre" - index.html) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Checklist (usado em "Sobre" - index.html) */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.checklist li::before {
+  content: '✓';
+  color: var(--brand);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Media (figura em "Sobre" - index.html) */
+.media {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.media img {
+  transition: transform 0.3s ease;
+}
+
+.media:hover img {
+  transform: scale(1.05);
+}
+
+/* Features (Diferenciais - index.html) */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+
+.feature__icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--brand);
+}
+
+.feature h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.feature p {
+  opacity: 0.9;
+}
+
+/* Cards (Carreiras - index.html) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-family: "Playfair Display", serif;
+}
+
+.card p {
+  opacity: 0.9;
+}
+
+/* Formulário (Contato - index.html) */
+.form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--card);
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.form span {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.form .full {
+  margin-bottom: 1.5rem;
+}
+
+.form button {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Grade de Atalhos (Portal) */
+.quickgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.quickcard {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: 1.2rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  transition: transform 0.2s ease;
+  will-change: transform;
+}
+
+.quickcard i {
+  font-size: 1.5rem;
+}
+
+.quickcard:hover {
+  transform: translateY(-3px);
+}
+
+/* Grade de Notícias (News) */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.news-card {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+
+.news-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.news-card h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 1rem 1rem 0.5rem 1rem;
+}
+
+.news-card .news-date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 1rem 0.5rem 1rem;
+}
+
+.news-card p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  flex-grow: 1;
+  margin: 0 1rem 1rem 1rem;
+}
+
+/* Painel de Texto (Portal) */
+.panel {
+  margin-top: 1.5rem;
+}
+
+.panel h2 {
+  margin-bottom: .25rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  padding: 1rem 0;
+  background: var(--bg-soft);
+  margin-top: auto;
+}
+
+.footer__grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer__grid small {
+  flex: 1 1 100%;
+  text-wrap: balance;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  text-align: center;
+}
+
+/* ========== Animações ========== */
+
+/* Animação de entrada das seções */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .6s ease;
+  will-change: transform, opacity;
+}
+
+section.mostrar {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animação de Bolhas (background) */
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.ball {
+  position: absolute;
+  background-color: var(--text);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 10s infinite ease-in-out;
+  will-change: transform;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.background-animation .ball:nth-child(1) {
+  left: 10%;
+  width: 20px;
+  height: 20px;
+  animation-duration: 15s;
+  animation-delay: 0s;
+}
+
+.background-animation .ball:nth-child(2) {
+  left: 30%;
+  width: 15px;
+  height: 15px;
+  animation-duration: 12s;
+  animation-delay: 2s;
+}
+
+.background-animation .ball:nth-child(3) {
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  animation-duration: 18s;
+  animation-delay: 4s;
+}
+
+.background-animation .ball:nth-child(4) {
+  left: 70%;
+  width: 18px;
+  height: 18px;
+  animation-duration: 14s;
+  animation-delay: 1s;
+}
+
+.background-animation .ball:nth-child(5) {
+  left: 90%;
+  width: 22px;
+  height: 22px;
+  animation-duration: 16s;
+  animation-delay: 3s;
+}
+
+/* ========== Acessibilidade & Responsividade ========== */
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand) 70%, white);
+  outline-offset: 3px;
+  border-radius: 4px; /* Adiciona um raio ao outline para ficar mais suave */
+}
+
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    z-index: 51;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 64px 12px auto 12px;
+    background: var(--bg-soft);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    flex-direction: column;
+    display: none; /* Escondido por padrão */
+  }
+  
+  .nav[aria-expanded="true"] {
+  display: flex; /* Mostra quando o botão é clicado */
+}
+}
+
+@media (max-width: 480px) {
+  .footer__grid {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer__grid small {
+    font-size: 0.8rem;
+  }
+  .backtop {
+    margin-top: 0.5rem;
+  }
+}
+
+/* Parte do Noticia1...6*/
+
+ .news-details {
+      display: flex;
+      gap: 2rem; /* Espaço entre imagem e texto */
+      align-items: center; /* Centraliza verticalmente */
+      padding: 2rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    
+    .news-details:hover {
+      transform: translateY(-5px);
+    }
+    
+    .news-image {
+      flex: 1; /* Ocupa metade do espaço */
+      max-width: 50%; /* Garante que não ocupe tudo */
+    }
+    
+    .news-image img {
+      width: 100%; /* Imagem ocupa o container */
+      height: auto; /* Mantém proporção */
+      border-radius: var(--radius);
+    }
+    
+    .news-text {
+      flex: 1; /* Ocupa a outra metade */
+      max-width: 50%;
+    }
+    
+    @media (max-width: 768px) {
+      .news-details {
+        flex-direction: column; /* Empilha em telas menores */
+        text-align: center;
+      }
+      
+      .news-image, .news-text {
+        max-width: 100%; /* Ocupa toda a largura */
+      }
+    }
